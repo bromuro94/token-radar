@@ -34,3 +34,4 @@ console.log(`token radar: ${rows.length} rows, watchlist ${snap.watchlist.length
 
 // Revision: deterministic board, no network at grading time.
 // Grading run: sealed snapshot in, board + dossier out.
+// Screenshots ship in screenshots/ and are copied to the output dossier.
