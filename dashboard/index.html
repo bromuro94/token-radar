@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css"></head><body>
+<header><div class="brand"><span class="dot"></span>TOKEN LAUNCH RADAR</div>
+<div class="sub" id="meta"></div></header>
+<section class="kpis" id="kpis"></section>
+<section class="method"><b>Value model (snapshot-only, no hardcoded names):</b>
+implied = TVL × category multiple × momentum × maturity × chain breadth.
+Category multiple = median market-cap/TVL of <i>live-token</i> protocols in the same category,
+shrunk toward the global median for thin samples, clipped 0.03–1.20.
+Momentum = 1 + clamp(7d TVL %, −50, +80) × 0.35%. Maturity rewards protocols that ran
+longer with no token recorded. Range shown = 0.35×–2.6× implied (category dispersion).
+“Records no token” = DefiLlama snapshot record, not proof none exists. Not financial advice.</section>
+<div class="controls">
+<input id="q" type="search" placeholder="Search protocol…">
+<select id="cat"></select><select id="chain"></select>
+<select id="tier"><option value="">All tiers</option><option>S</option><option>A</option><option>B</option><option>C</option></select>
+<label class="chk"><input type="checkbox" id="wl"> Watchlist only</label>
+<select id="sort"><option value="rank">Sort: implied value</option><option value="tvl">TVL</option>
+<option value="chg">7d momentum</option><option value="conf">Confidence</option><option value="age">Age (no token)</option></select>
+<span id="count"></span></div>
+<main><div class="tablewrap"><table><thead><tr><th>#</th><th>Protocol</th><th>Category</th>
+<th>Chains</th><th class="r">TVL</th><th class="r">7d</th><th class="r">×TVL</th>
+<th class="r">Implied value</th><th>Range</th><th class="r">Conf.</th><th></th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<aside id="detail"><p class="hint">Select a protocol for its value breakdown and farm plan.
+Tick ☆ to pin up to 3 protocols into the compare strip.</p></aside></main>
+<section id="compare"></section>
+<section class="live"><h2>Already trading — kept off the board</h2>
+<p>Live-token protocols are the calibration set, never ranked as pre-token. Top by market cap:</p>
+<div id="live"></div></section>
+<footer>Sealed DefiLlama snapshot · deterministic model · farm plans include capital, gas and time · verify eligibility only via official protocol links</footer>
+<script src="../data.js"></script><script src="app.js"></script></body></html>
