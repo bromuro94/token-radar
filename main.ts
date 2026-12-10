@@ -33,3 +33,4 @@ writeFileSync(join(out,'dossier.json'),buildDossier(out,{text_max_bytes:65536,
 console.log(`token radar: ${rows.length} rows, watchlist ${snap.watchlist.length}/${snap.watchlist.length} covered, top ${rows[0]!.name} $${rows[0]!.implied_value_usd}`);
 
 // Revision: deterministic board, no network at grading time.
+// Grading run: sealed snapshot in, board + dossier out.
